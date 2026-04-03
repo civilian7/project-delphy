@@ -1,0 +1,78 @@
+---
+---
+
+<section class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="grid lg:grid-cols-5 gap-12">
+
+      <!-- Left: pull quote -->
+      <div class="lg:col-span-2 flex flex-col justify-between gap-8">
+        <div>
+          <p class="text-xs font-mono tracking-widest uppercase text-ink-light mb-4">Project Notes</p>
+          <blockquote class="font-serif text-2xl sm:text-3xl font-medium leading-tight text-ink mb-6">
+            <p>"Real investment committees argue. I wanted to see what happens when AI agents do the same."</p>
+            <footer class="mt-4 text-sm font-sans font-normal text-ink-light not-italic">
+              <cite>Hosung Kim, Project Delphy notes</cite>
+            </footer>
+          </blockquote>
+          <p class="text-ink-muted text-sm leading-relaxed">
+            In my forecasting coursework, I kept coming back to the Delphi Method: iterative rounds of expert judgment, each with visibility into others' reasoning, converging toward a better answer than any single expert could reach alone. I started wondering whether the same structure could work with AI analyst personas. This note is what I found.
+          </p>
+        </div>
+        <a
+          href="/notes"
+          class="inline-flex items-center gap-2 text-sm font-medium text-forest hover:text-forest-mid transition-colors group"
+        >
+          Read the full note
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true" focusable="false">
+            <path d="M1 7h12M7 1l6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Right: article card -->
+      <div class="lg:col-span-3">
+        <div class="bg-cream border border-parchment rounded-lg overflow-hidden">
+          <!-- Placeholder hero image -->
+          <div class="h-48 bg-gradient-to-br from-parchment to-cream-dark flex items-center justify-center border-b border-parchment" role="img" aria-label="Data Science notes placeholder image">
+            <div class="text-center" aria-hidden="true">
+              <div class="w-16 h-16 rounded-full bg-forest/10 border border-forest/20 flex items-center justify-center mx-auto mb-3">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E3A2F" stroke-width="1.5" aria-hidden="true" focusable="false">
+                  <path d="M12 20V10M6 20V4M18 20v-6"/>
+                </svg>
+              </div>
+              <p class="text-xs text-ink-light font-mono">Image placeholder</p>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="text-xs font-mono text-forest bg-forest-pale px-2 py-0.5 rounded-sm">Data Science</span>
+              <span class="w-1 h-1 rounded-full bg-parchment" aria-hidden="true"></span>
+              <span class="text-xs text-ink-light">Project Notes</span>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-ink mb-3 leading-snug">
+              How I Built Project Delphy: A 10-Analyst AI for Portfolio Management
+            </h3>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5">
+              Most AI finance tools give one answer. Real investment decisions come from structured debate. I wanted to build something that worked the way a committee actually works, not a better chatbot, a different architecture.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {['Multi-Agent AI', 'Delphi Method', 'Mixture of Experts', 'LLM Architecture'].map(tag => (
+                <span class="text-xs text-ink-light border border-parchment px-2 py-0.5 rounded-sm font-mono">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6">
+  <div class="border-t border-parchment"></div>
+</div>

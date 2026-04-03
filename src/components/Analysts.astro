@@ -1,0 +1,116 @@
+---
+const analysts = [
+  {
+    firm: 'Goldman Sachs',
+    role: 'Macro Strategist',
+    philosophy: 'Macro-driven, risk-adjusted returns. Focuses on top-down sector rotation and rate-sensitive positioning.',
+    tags: ['Macro', 'Risk-Adjusted'],
+  },
+  {
+    firm: 'Morgan Stanley',
+    role: 'Equity Analyst',
+    philosophy: 'Fundamental equity analysis through DCF valuation. Emphasis on earnings quality and competitive moats.',
+    tags: ['DCF', 'Fundamentals'],
+  },
+  {
+    firm: 'Bridgewater',
+    role: 'Risk Parity Analyst',
+    philosophy: 'All-weather, macro risk parity. Balances across economic environments: growth, recession, inflation, deflation.',
+    tags: ['Risk Parity', 'All-Weather'],
+  },
+  {
+    firm: 'JPMorgan',
+    role: 'Portfolio Strategist',
+    philosophy: 'Diversification and downside protection. Stress-tests portfolios against tail scenarios and liquidity events.',
+    tags: ['Diversification', 'Downside'],
+  },
+  {
+    firm: 'BlackRock',
+    role: 'Factor Analyst',
+    philosophy: 'Factor-based, systematic investing. Analyses exposure to value, quality, momentum, low-volatility, and size.',
+    tags: ['Factor', 'Systematic'],
+  },
+  {
+    firm: 'Citadel',
+    role: 'Quant Analyst',
+    philosophy: 'Quantitative, alpha-seeking. Identifies statistical mispricings and evaluates signal persistence.',
+    tags: ['Quant', 'Alpha'],
+  },
+  {
+    firm: 'Harvard Endowment',
+    role: 'Long-Horizon Allocator',
+    philosophy: 'Long-horizon, alternatives-heavy. Evaluates portfolios for real assets, private equity, and illiquidity premium.',
+    tags: ['Long-Horizon', 'Alternatives'],
+  },
+  {
+    firm: 'Bain & Co.',
+    role: 'Strategic Analyst',
+    philosophy: 'Strategic business and value lens. Assesses competitive position, management quality, and value creation.',
+    tags: ['Strategy', 'Value'],
+  },
+  {
+    firm: 'Renaissance Technologies',
+    role: 'Statistical Analyst',
+    philosophy: 'Statistical pattern recognition in price and volume data. Evaluates momentum, mean-reversion, and anomaly signals.',
+    tags: ['Statistics', 'Patterns'],
+  },
+  {
+    firm: 'McKinsey',
+    role: 'Operational Analyst',
+    philosophy: 'Operational value and portfolio strategy. Examines industry dynamics, operational efficiency, and strategic fit.',
+    tags: ['Operational', 'Industry'],
+  },
+];
+---
+
+<section id="analysts" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-16">
+      <p class="text-xs font-mono tracking-widest uppercase text-ink-light mb-4">The Committee</p>
+      <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight text-ink max-w-xl mb-4">
+        Ten genuinely different investment philosophies.
+      </h2>
+      <p class="text-ink-muted max-w-lg leading-relaxed">
+        Not ten slightly-different clones. Bridgewater and Citadel will frequently disagree. That's the point. The synthesis of disagreement is more valuable than artificial consensus.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {analysts.map((analyst) => (
+        <div class="bg-cream border border-parchment rounded-lg p-5 hover:border-ink-light/40 transition-colors group">
+          <div class="flex items-start justify-between mb-3">
+            <!-- Placeholder avatar -->
+            <div class="w-10 h-10 rounded bg-cream-dark border border-parchment flex items-center justify-center shrink-0">
+              <span class="text-ink-light text-xs font-mono">{analyst.firm.slice(0,2).toUpperCase()}</span>
+            </div>
+            <div class="flex gap-1.5 flex-wrap justify-end">
+              {analyst.tags.map(tag => (
+                <span class="text-xs text-ink-light border border-parchment px-2 py-0.5 rounded-sm font-mono">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <p class="font-serif text-base font-medium text-ink mb-0.5 group-hover:text-forest transition-colors">
+            {analyst.firm}
+          </p>
+          <p class="text-xs text-forest-mid font-medium mb-3">{analyst.role}</p>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            {analyst.philosophy}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Note about diversity -->
+    <p class="text-sm text-ink-light text-center mt-10 font-mono">
+      33 API calls per Delphy run: 3 rounds across all analysts, synthesised by a CIO meta-agent
+    </p>
+
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6">
+  <div class="border-t border-parchment"></div>
+</div>

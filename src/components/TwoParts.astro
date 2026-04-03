@@ -1,0 +1,106 @@
+---
+---
+
+<section class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="mb-14">
+      <p class="text-xs font-mono tracking-widest uppercase text-ink-light mb-4">Project in Two Parts</p>
+      <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight text-ink max-w-xl">
+        Built with two lenses: technical and strategic.
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+
+      <!-- Part I: Data Science -->
+      <div class="border border-parchment rounded-xl overflow-hidden group hover:border-forest/20 transition-colors">
+        <div class="h-1 bg-forest"></div>
+        <div class="p-8 flex flex-col h-full">
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-xs font-mono text-forest bg-forest-pale px-2.5 py-1 rounded-sm uppercase tracking-widest">
+              Part I · Data Science
+            </span>
+            <span class="text-xs text-ink-light font-mono">Project Notes</span>
+          </div>
+
+          <h3 class="font-serif text-2xl font-medium text-ink mb-3 leading-snug">
+            How Project Delphy Was Built
+          </h3>
+          <p class="text-sm text-ink-muted leading-relaxed mb-6 flex-1">
+            A technical account of the multi-agent architecture: how the Delphi Method was applied to 10 analyst personas, why 3 rounds of cross-validation produce better recommendations than any single agent, and what the implementation looked like end-to-end.
+          </p>
+
+          <blockquote class="border-l-2 border-forest pl-4 mb-6">
+            <p class="font-serif text-base text-ink italic leading-snug">
+              "Real investment committees argue. I wanted to see what happens when AI agents do the same."
+            </p>
+          </blockquote>
+
+          <div class="flex flex-wrap gap-2 mb-8">
+            {['Multi-Agent AI', 'Delphi Method', 'LLM Architecture'].map(tag => (
+              <span class="text-xs text-ink-light border border-parchment px-2 py-0.5 rounded-sm font-mono">{tag}</span>
+            ))}
+          </div>
+
+          <a
+            href="/notes"
+            class="inline-flex items-center gap-2 text-sm font-medium text-forest border border-forest/30 px-5 py-2.5 rounded hover:bg-forest-pale transition-colors self-start"
+          >
+            Read the notes
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+              <path d="M1 11L11 1M11 1H4M11 1v6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Part II: Business Strategy -->
+      <div class="border border-parchment rounded-xl overflow-hidden group hover:border-gold/20 transition-colors">
+        <div class="h-1 bg-gold"></div>
+        <div class="p-8 flex flex-col h-full">
+          <div class="flex items-center justify-between mb-6">
+            <span class="text-xs font-mono text-[#7A5E12] bg-gold-pale px-2.5 py-1 rounded-sm uppercase tracking-widest">
+              Part II · Business Strategy
+            </span>
+            <span class="text-xs text-ink-light font-mono">Strategic Analysis</span>
+          </div>
+
+          <h3 class="font-serif text-2xl font-medium text-ink mb-3 leading-snug">
+            What If This Were a Product?
+          </h3>
+          <p class="text-sm text-ink-muted leading-relaxed mb-6 flex-1">
+            A first-person case study on trying to turn a technically impressive build into a viable product. I explored every path seriously: consumer SaaS, B2B, platform licensing. Then the numbers did what numbers do.
+          </p>
+
+          <blockquote class="border-l-2 border-gold pl-4 mb-6">
+            <p class="font-serif text-base text-ink italic leading-snug">
+              Good business judgment includes knowing when not to build, not just when to start.
+            </p>
+          </blockquote>
+
+          <div class="flex flex-wrap gap-2 mb-8">
+            {['Market Analysis', 'Unit Economics', 'Regulatory Risk'].map(tag => (
+              <span class="text-xs text-ink-light border border-parchment px-2 py-0.5 rounded-sm font-mono">{tag}</span>
+            ))}
+          </div>
+
+          <a
+            href="/business"
+            class="inline-flex items-center gap-2 text-sm font-medium text-[#7A5E12] border border-gold/30 px-5 py-2.5 rounded hover:bg-gold-pale transition-colors self-start"
+          >
+            Read the analysis
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+              <path d="M1 11L11 1M11 1H4M11 1v6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6">
+  <div class="border-t border-parchment"></div>
+</div>

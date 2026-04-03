@@ -1,0 +1,106 @@
+---
+const rounds = [
+  {
+    number: '01',
+    label: 'Round One',
+    title: 'Independent Analysis',
+    description: 'All 10 analyst agents run in parallel. Each receives live market data: prices, yields, earnings, analyst ratings via the real-time RAG pipeline and issues an independent assessment of your portfolio.',
+    note: '10 parallel API calls',
+  },
+  {
+    number: '02',
+    label: 'Round Two',
+    title: 'Cross-Validation',
+    description: 'Each analyst reads the other nine analyses and updates their view. Overconfident positions get challenged. Overlooked risks surface. This mirrors how a real investment committee works before a vote.',
+    note: 'Cross-visible revision',
+  },
+  {
+    number: '03',
+    label: 'Round Three',
+    title: 'Convergence',
+    description: 'Remaining disagreements from Round 2 are addressed. Analysts settle on their final, post-debate positions, having integrated macro, fundamental, quant, and strategic perspectives.',
+    note: 'Structured convergence',
+  },
+  {
+    number: 'CIO',
+    label: 'Synthesis',
+    title: 'Investment Committee Report',
+    description: 'A meta-agent acting as Chief Investment Officer reads the full analysis output and synthesises a final recommendation: consensus picks, dissent flags, rebalancing action items, and macro context.',
+    note: 'Structured synthesis',
+    highlight: true,
+  },
+];
+---
+
+<section id="how-it-works" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16">
+      <div>
+        <p class="text-xs font-mono tracking-widest uppercase text-ink-light mb-4">Architecture</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight text-ink max-w-md">
+          The Delphi Method, applied to AI.
+        </h2>
+      </div>
+      <p class="text-sm text-ink-light max-w-xs leading-relaxed sm:text-right">
+        Each round, analysts see each other's reasoning and revise. Independent experts converging through structured debate: the same method used to aggregate expert judgment since the 1950s.
+      </p>
+    </div>
+
+    <!-- Round flow -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {rounds.map((round, i) => (
+        <div class={`rounded-lg p-6 border flex flex-col gap-4 ${round.highlight ? 'bg-forest border-forest text-cream' : 'bg-cream border-parchment'}`}>
+          <!-- Number + connector -->
+          <div class="flex items-center gap-3">
+            <span class={`font-mono text-xs font-medium px-2 py-0.5 rounded ${round.highlight ? 'bg-gold/20 text-gold-light' : 'bg-parchment text-ink-light'}`}>
+              {round.number}
+            </span>
+            {i < rounds.length - 1 && (
+              <div class={`flex-1 h-px ${round.highlight ? 'bg-gold/20' : 'bg-parchment'} hidden lg:block`}></div>
+            )}
+          </div>
+
+          <div>
+            <p class={`text-xs uppercase tracking-widest font-mono mb-1.5 ${round.highlight ? 'text-gold-light' : 'text-ink-light'}`}>
+              {round.label}
+            </p>
+            <h3 class={`font-serif text-xl font-medium mb-3 leading-tight ${round.highlight ? 'text-cream' : 'text-ink'}`}>
+              {round.title}
+            </h3>
+            <p class={`text-sm leading-relaxed ${round.highlight ? 'text-cream/70' : 'text-ink-muted'}`}>
+              {round.description}
+            </p>
+          </div>
+
+          <div class="mt-auto">
+            <span class={`text-xs font-mono ${round.highlight ? 'text-gold-light' : 'text-ink-light'}`}>
+              → {round.note}
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Live data callout -->
+    <div class="mt-8 bg-gold-pale border border-gold/20 rounded-lg p-6 flex flex-col sm:flex-row gap-4 sm:items-center">
+      <div class="w-8 h-8 rounded bg-gold/15 flex items-center justify-center shrink-0">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#B8922A" stroke-width="1.5" aria-hidden="true" focusable="false">
+          <circle cx="8" cy="8" r="6"/>
+          <path d="M8 5v3l2 2"/>
+        </svg>
+      </div>
+      <div>
+        <p class="font-medium text-ink text-sm mb-0.5">Live Market Data, Before Every Run</p>
+        <p class="text-xs text-ink-muted leading-relaxed">
+          Before Round 1 begins, the system fetches current prices, S&P 500 / Nasdaq / VIX, treasury yields, top analyst ratings, earnings calendar, and market-moving headlines, giving every analyst the same live context.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6">
+  <div class="border-t border-parchment"></div>
+</div>

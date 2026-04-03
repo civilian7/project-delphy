@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth scrolling target offset for fixed nav */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Visible keyboard focus indicators (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid #1E3A2F;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Subtle selection color */
+  ::selection {
+    background-color: #F5EDD8;
+    color: #1A1714;
+  }
+}

@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Project Notes: Building Project Delphy | Project Delphy"
+  description="A deep dive into the Delphi Method applied to multi-agent AI: 10 institutional analyst personas, 3 rounds of structured expert revision, and CIO-level synthesis in Project Delphy."
+>
+  <Nav currentPage="notes" />
+
+  <main class="pt-24 pb-16">
+
+    <!-- Article header -->
+    <div class="max-w-2xl mx-auto px-6 py-16">
+      <div class="mb-6 flex items-center gap-3 flex-wrap">
+        <span class="text-xs font-mono text-forest bg-forest-pale px-2 py-0.5 rounded-sm">Data Science</span>
+        <span class="text-xs font-mono text-ink-light border border-parchment px-2 py-0.5 rounded-sm">Project Notes</span>
+        <span class="text-xs font-mono text-ink-light border border-parchment px-2 py-0.5 rounded-sm">Multi-Agent AI</span>
+        <span class="text-xs font-mono text-ink-light border border-parchment px-2 py-0.5 rounded-sm">Delphi Method</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium leading-tight text-ink mb-6">
+        How I Built Project Delphy: A 10-Analyst AI for Portfolio Management
+      </h1>
+      <div class="flex items-center gap-3">
+        <!-- Author avatar placeholder -->
+        <div class="w-10 h-10 rounded-full bg-cream-dark border border-parchment flex items-center justify-center shrink-0" role="img" aria-label="Hosung Kim author avatar">
+          <span class="text-xs font-mono text-ink-light" aria-hidden="true">HK</span>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-ink">Hosung Kim</p>
+          <p class="text-xs text-ink-light">USC Marshall MSBA · AI Systems & Data Science</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero image placeholder -->
+    <div class="max-w-3xl mx-auto px-6 mb-12">
+      <div class="h-72 bg-gradient-to-br from-forest to-forest-mid rounded-lg flex items-center justify-center border border-forest/20" role="img" aria-label="Hero image placeholder">
+        <div class="text-center" aria-hidden="true">
+          <div class="w-16 h-16 rounded-full bg-gold/20 border border-gold/30 flex items-center justify-center mx-auto mb-3">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#B8922A" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <path d="M14 24V12M7 24V4M21 24v-8"/>
+            </svg>
+          </div>
+          <p class="text-xs text-cream/70 font-mono">Hero image placeholder</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Article body -->
+    <article class="max-w-2xl mx-auto px-6 prose-article">
+
+      <p class="text-lg text-ink-muted leading-relaxed mb-8">
+        Most AI finance tools do the same thing: take your portfolio, pass it to a large language model, and return a recommendation. One call. One perspective.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-8">
+        That bothered me. Because that's not how any serious investment decision actually gets made.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        Real investment decisions come from debate: analysts challenging each other's assumptions, a risk manager pushing back on the growth thesis, a quant pointing out that the momentum signal just reversed. The final recommendation is the <em>synthesis of disagreement</em>, not the output of a single mind. So I built something different.
+      </p>
+
+      <!-- Section: Problem -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">The Problem with Single-Agent Finance AI</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        When you ask a single LLM "should I rebalance my portfolio?", you're getting one model's best guess based on its training data and whatever context you provided. Even with retrieval-augmented generation (RAG) and live market data, the model has no mechanism to challenge its own reasoning.
+      </p>
+      <div class="bg-gold-pale border-l-2 border-gold px-6 py-4 rounded-r mb-8">
+        <p class="font-serif text-lg text-ink font-medium leading-snug">
+          This leads to what I call <strong>confident mediocrity</strong>: the model sounds authoritative but anchors on its first inference and doesn't revise.
+        </p>
+      </div>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        The fix isn't a better prompt. It's a better architecture.
+      </p>
+
+      <!-- Section: Delphi Method -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">The Delphi Method</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        In the 1950s, researchers at RAND Corporation faced a problem: how do you aggregate expert forecasts on genuinely uncertain questions without the loudest voice dominating the outcome? Their solution was the <strong class="text-ink font-medium">Delphi Method</strong>: structured rounds of independent expert judgment, with cross-visibility between rounds and the freedom to revise. Named after the Oracle of Delphi, it was designed for exactly the kind of question where no single expert has the full picture.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-6">I applied this structure directly to the agent architecture:</p>
+
+      <div class="bg-cream-dark border border-parchment rounded-lg overflow-hidden mb-8">
+        {[
+          { step: 'Round 1', label: '10 agents independently analyze your portfolio', note: 'Independent expert opinions' },
+          { step: 'Round 2', label: 'Each agent reads all 9 others and updates its view', note: 'Cross-visible revision' },
+          { step: 'Round 3', label: 'Final refinement on residual disagreements', note: 'Convergence' },
+          { step: 'Meta-Agent', label: 'CIO synthesizes into final Investment Committee Report', note: 'Structured synthesis', highlight: true },
+        ].map(item => (
+          <div class={`flex items-start gap-4 px-5 py-4 border-b border-parchment last:border-0 ${item.highlight ? 'bg-forest-pale' : ''}`}>
+            <span class="font-mono text-xs text-ink-light w-20 shrink-0 pt-0.5">{item.step}</span>
+            <span class="text-sm text-ink flex-1">{item.label}</span>
+            <span class="text-xs text-ink-light font-mono shrink-0">{item.note}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Section: The 10 Analysts -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">The 10 Analyst Personas</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        I wanted the analysts to represent genuinely different investment philosophies, not 10 slightly-different clones. Here's the lineup:
+      </p>
+
+      <div class="border border-parchment rounded-lg overflow-hidden mb-8">
+        {[
+          ['Goldman Sachs', 'Macro-driven, risk-adjusted returns'],
+          ['Morgan Stanley', 'Fundamental equity analysis'],
+          ['Bridgewater', 'All-weather, macro risk parity'],
+          ['JPMorgan', 'Diversification and downside protection'],
+          ['BlackRock', 'Factor-based, systematic'],
+          ['Citadel', 'Quantitative, alpha-seeking'],
+          ['Harvard Endowment', 'Long-horizon, alternatives-heavy'],
+          ['Bain & Co.', 'Strategic business/value lens'],
+          ['Renaissance Technologies', 'Statistical pattern recognition'],
+          ['McKinsey', 'Operational value and portfolio strategy'],
+        ].map(([firm, philosophy]) => (
+          <div class="flex items-center gap-4 px-5 py-3.5 border-b border-parchment last:border-0 bg-cream hover:bg-cream-dark transition-colors">
+            <span class="font-medium text-sm text-ink w-44 shrink-0">{firm}</span>
+            <span class="text-sm text-ink-muted">{philosophy}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-ink-muted leading-relaxed mb-12">
+        The diversity matters. Bridgewater and Citadel will often disagree. The meta-agent CIO has to synthesize those disagreements into a coherent recommendation. That is the most interesting output of the whole system.
+      </p>
+
+      <!-- Section: Live Data -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">Live Market Data (RAG)</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        Static analysis isn't useful for portfolio decisions. The system fetches live data before every Delphy run: current prices and daily changes for all holdings, S&P 500 / Nasdaq / VIX, treasury yields, top analyst ratings, earnings calendar, and market-moving news.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        This uses Claude's <code class="font-mono text-xs bg-parchment px-1.5 py-0.5 rounded text-ink">web_search_20250305</code> tool, running 10 parallel search calls before Round 1 begins. Every analyst has the same live data going into their independent analysis.
+      </p>
+
+      <!-- Section: Tech Stack -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">The Tech Stack</h2>
+      <div class="bg-ink rounded-lg p-5 font-mono text-xs mb-8">
+        <p class="text-green-400/80 mb-2"># Stack</p>
+        {[
+          ['Frontend', 'React 19 + Vite (SPA)'],
+          ['Backend', 'Node.js + Express (REST API)'],
+          ['AI', 'Anthropic Claude Sonnet 4 (claude-sonnet-4-20250514)'],
+          ['RAG', "Claude web_search_20250305 tool"],
+          ['Deploy', 'Railway (backend) + Vercel (frontend)'],
+        ].map(([key, val]) => (
+          <p class="text-cream/60"><span class="text-gold-light">{key}:</span> <span class="text-cream/80">{val}</span></p>
+        ))}
+      </div>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        The backend is intentionally simple: Express with 6 REST endpoints. All the intelligence lives in the prompt engineering and the orchestration logic that sequences the 33 API calls per Delphy run. Total cost per run: roughly <strong class="text-ink font-medium">$0.10–0.30</strong> depending on portfolio size and question length.
+      </p>
+
+      <!-- Section: What I Learned -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">What I Learned</h2>
+      <div class="space-y-6 mb-12">
+        {[
+          {
+            n: '1',
+            title: 'Orchestration is the hard part.',
+            body: 'Getting a single agent to give a good answer is relatively easy. Getting 10 agents to give diverse answers, then synthesizing those into something coherent, requires careful prompt engineering at every layer. The meta-agent system prompt (telling the CIO how to handle genuine disagreements versus noise) took the most iteration.',
+          },
+          {
+            n: '2',
+            title: 'Parallelism matters for latency.',
+            body: 'Round 1 runs all 10 analysts in parallel. If those ran serially, the wait would be unbearable. The architecture choice of "parallel where independent, serial where dependent" is what makes it feel real-time.',
+          },
+          {
+            n: '3',
+            title: 'The Delphi structure works.',
+            body: 'After adding Round 2 cross-validation, the recommendations noticeably improved. Agents that were overconfident in Round 1 revised their views, and the final synthesis was more nuanced. Project Delphy genuinely outperforms any single analyst\'s Round 1 output.',
+          },
+          {
+            n: '4',
+            title: 'The framing matters as much as the build.',
+            body: 'For a technical audience, the right frame is Stacked Generalization (10 base models feeding a meta-learner CIO) and Mixture of Experts (each analyst a specialized model). For a business audience, it is the Delphi Method. Both are accurate. The choice of which to lead with depends entirely on who is reading.',
+          },
+        ].map(item => (
+          <div class="flex gap-5">
+            <span class="font-serif text-3xl text-parchment leading-none mt-1 shrink-0">{item.n}.</span>
+            <div>
+              <h3 class="font-medium text-ink mb-1.5">{item.title}</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">{item.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Section: What's Next -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">What's Next</h2>
+      <ul class="space-y-2 mb-12 ml-4">
+        {[
+          'Demo mode with synthetic portfolio data so anyone can try it without uploading personal statements',
+          'A Python version using LangGraph for more complex workflow orchestration',
+          'Backtesting: run Project Delphy on historical portfolio snapshots and score recommendations against actual returns',
+        ].map(item => (
+          <li class="flex items-start gap-3 text-sm text-ink-muted">
+            <span class="text-forest mt-1 shrink-0">→</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Author bio -->
+      <div class="border-t border-parchment pt-10 mt-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-cream-dark border border-parchment flex items-center justify-center shrink-0" role="img" aria-label="Hosung Kim author avatar">
+            <span class="text-xs font-mono text-ink-light" aria-hidden="true">HK</span>
+          </div>
+          <div>
+            <p class="font-medium text-ink mb-1">Hosung Kim</p>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              MSBA student at USC Marshall School of Business, focused on AI systems and Data Science. Building open-source tools at the intersection of machine learning and investment analysis.
+            </p>
+            <a
+              href="https://github.com/HosungKim48"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs text-forest mt-3 hover:text-forest-mid transition-colors"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              @HosungKim48
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .prose-article p + p {
+    margin-top: 1.25rem;
+  }
+</style>

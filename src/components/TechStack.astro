@@ -1,0 +1,53 @@
+---
+const stack = [
+  { layer: 'Frontend', tech: 'React 19 + Vite', detail: 'SPA with drag-and-drop upload, streaming chat, bilingual toggle' },
+  { layer: 'Backend', tech: 'Node.js + Express', detail: '6 REST endpoints: parse, chat, search, save/load, daily report' },
+  { layer: 'AI Model', tech: 'Claude Sonnet 4', detail: 'claude-sonnet-4-20250514 via Anthropic SDK' },
+  { layer: 'RAG', tech: 'web_search_20250305', detail: '10 parallel searches before each run' },
+  { layer: 'Deployment', tech: 'Railway + Vercel', detail: 'Backend on Railway, frontend on Vercel with SPA routing' },
+  { layer: 'File Parsing', tech: 'Multi-format', detail: 'QFX/OFX, PDF, Excel, images, BofA TXT, all via Claude document reading' },
+];
+---
+
+<section class="py-24 px-6 bg-cream-dark">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="grid lg:grid-cols-3 gap-12 items-start">
+
+      <!-- Left: heading -->
+      <div>
+        <p class="text-xs font-mono tracking-widest uppercase text-ink-light mb-4">Stack</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium leading-tight text-ink mb-6">
+          Intentionally simple infrastructure.
+        </h2>
+        <p class="text-ink-muted text-sm leading-relaxed">
+          The backend is a straightforward Express server with 6 endpoints. All the intelligence lives in the prompt engineering and the orchestration logic that sequences the 33 API calls.
+        </p>
+      </div>
+
+      <!-- Right: stack table -->
+      <div class="lg:col-span-2">
+        <div class="divide-y divide-parchment border border-parchment rounded-lg overflow-hidden">
+          {stack.map((item) => (
+            <div class="bg-cream flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 px-5 py-4 hover:bg-cream-dark transition-colors">
+              <span class="text-xs font-mono text-ink-light w-24 shrink-0">{item.layer}</span>
+              <span class="font-medium text-sm text-ink w-40 shrink-0">{item.tech}</span>
+              <span class="text-xs text-ink-muted leading-relaxed">{item.detail}</span>
+            </div>
+          ))}
+        </div>
+
+        <!-- Cost note -->
+        <p class="text-xs text-ink-light mt-4 font-mono text-right">
+          ~$0.10–0.30 per Delphy run (33 API calls) · ~$0.05–0.10 per daily report
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6">
+  <div class="border-t border-parchment"></div>
+</div>

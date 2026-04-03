@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Business Analysis: What If This Were a Product? | Project Delphy"
+  description="A first-person case study on trying to turn Project Delphy into a viable product. Every angle explored, every path tested, and an honest conclusion."
+>
+  <Nav currentPage="business" />
+
+  <main class="pt-24 pb-16">
+
+    <!-- Page header -->
+    <div class="max-w-2xl mx-auto px-6 py-16">
+      <div class="mb-6 flex items-center gap-3 flex-wrap">
+        <span class="text-xs font-mono text-[#7A5E12] bg-gold-pale px-2 py-0.5 rounded-sm">Business</span>
+        <span class="text-xs font-mono text-ink-light border border-parchment px-2 py-0.5 rounded-sm">Case Study</span>
+        <span class="text-xs font-mono text-ink-light border border-parchment px-2 py-0.5 rounded-sm">Strategic Analysis</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-medium leading-tight text-ink mb-6">
+        What If This Were a Product?
+      </h1>
+      <p class="text-lg text-ink-muted leading-relaxed mb-8 max-w-xl">
+        I built something technically interesting. Then I put on a different hat and spent two weeks trying to find a real path to market. This is what I found.
+      </p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-cream-dark border border-parchment flex items-center justify-center shrink-0" role="img" aria-label="Hosung Kim author avatar">
+          <span class="text-xs font-mono text-ink-light" aria-hidden="true">HK</span>
+        </div>
+        <div>
+          <p class="text-sm font-medium text-ink">Hosung Kim</p>
+          <p class="text-xs text-ink-light">USC Marshall MSBA · AI Systems & Data Science</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Article body -->
+    <article class="max-w-2xl mx-auto px-6 prose-article">
+
+      <!-- Opening -->
+      <p class="text-lg text-ink-muted leading-relaxed mb-8">
+        When Project Delphy started working well, I did what most builders do: I started imagining users. Real users. People uploading their Vanguard statements at 7am, getting 10 AI analysts arguing about their tech allocation, then a CIO synthesizing the disagreement into an actual recommendation.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-8">
+        The vision felt clear. So I decided to take it seriously and actually stress-test it, the same way I would any business problem in my MSBA coursework. Not to validate what I hoped, but to find out what was actually true.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        What follows is the full analysis: every path I explored, every number I ran, and where I landed.
+      </p>
+
+      <!-- Section 1: The initial pitch to myself -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">The Initial Pitch to Myself</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        I started by writing the bull case. Not to be naive, but because any honest analysis has to take the opportunity seriously before poking holes in it.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The pitch wrote itself easily: there are 100 million retail investors in the US, most of whom have never received institutional-quality portfolio analysis. Bloomberg charges $24,000 per year. The gap between "nothing" and "Bloomberg" is enormous, and AI finally makes it possible to sit in that gap at a price point consumers can actually afford.
+      </p>
+      <div class="bg-forest rounded-lg p-6 text-cream mb-8">
+        <p class="text-xs font-mono text-gold-light mb-3 uppercase tracking-widest">The Opportunity</p>
+        <p class="font-serif text-lg font-medium leading-snug mb-4">
+          Institutional analysis at consumer prices. 10 investment philosophies debating your specific portfolio, synthesized by a CIO meta-agent, for $10/month.
+        </p>
+        <p class="text-sm text-cream/70 leading-relaxed">
+          The gap is real. The technology works. The question is whether the gap is unfilled because it is an opportunity, or because it is a trap.
+        </p>
+      </div>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        A good strategy consultant does not just write the pitch. They find out why the trap is a trap.
+      </p>
+
+      <!-- Section 2: Path 1 - Consumer SaaS -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">Path 1: Consumer SaaS</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The most obvious route: a $9.99/month subscription, launch on ProductHunt, grow via word of mouth among the personal finance community on Reddit and Twitter. I modeled this first.
+      </p>
+
+      <div class="border border-parchment rounded-lg overflow-hidden mb-6">
+        <div class="bg-cream-dark px-4 py-2.5 border-b border-parchment">
+          <p class="text-xs font-mono text-ink-light uppercase tracking-widest">Consumer Model at $9.99/month</p>
+        </div>
+        {[
+          { label: 'Casual user (3-5 runs/month)', cogs: '$0.30–$1.50', margin: '~85%', note: 'Healthy' },
+          { label: 'Active user (10-15 runs/month)', cogs: '$1.00–$4.50', margin: '55–90%', note: 'Workable' },
+          { label: 'Power user (20+ runs/month)', cogs: '$2.00–$6.00', margin: '40–80%', note: 'Thin' },
+          { label: 'Infrastructure (per 1,000 MAU)', cogs: '$200–500/month fixed', margin: 'Absorbed by scale', note: 'Fixed cost floor' },
+        ].map((row, i) => (
+          <div class={`flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 px-4 py-3.5 border-b border-parchment last:border-0 ${i === 2 ? 'bg-gold-pale' : 'bg-cream'}`}>
+            <span class="text-sm text-ink flex-1">{row.label}</span>
+            <span class="text-xs text-ink-muted font-mono w-32 shrink-0">{row.cogs}</span>
+            <span class={`text-xs font-mono w-20 shrink-0 ${i === 2 ? 'text-[#7A5E12]' : 'text-ink-light'}`}>{row.margin}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The unit economics looked acceptable at average usage. Then I hit the first real obstacle: the legal question.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The Investment Advisers Act of 1940 defines investment advice broadly: any person who, for compensation, advises others on the purchase or sale of securities. A personalized, for-pay AI tool that tells you whether to rebalance your portfolio almost certainly qualifies, regardless of a "not financial advice" disclaimer in the footer.
+      </p>
+      <div class="bg-ink rounded-xl p-6 mb-6 text-cream">
+        <p class="text-xs font-mono text-gold-light mb-3 uppercase tracking-widest">Annual Compliance Cost Floor</p>
+        {[
+          ['Legal counsel (securities compliance)', '$15,000–$50,000/yr'],
+          ['RIA registration + ongoing filings', '$10,000–$30,000/yr'],
+          ['SOC 2 Type II (enterprise requirement)', '$30,000–$80,000 initial'],
+          ['GDPR/CCPA data infrastructure', '$5,000–$20,000/yr'],
+        ].map(([item, cost]) => (
+          <div class="flex items-center justify-between py-2 border-b border-cream/10 last:border-0">
+            <span class="text-sm text-cream/70">{item}</span>
+            <span class="text-sm font-mono text-gold-light shrink-0 ml-4">{cost}</span>
+          </div>
+        ))}
+        <div class="flex items-center justify-between pt-3 mt-1">
+          <span class="text-sm font-medium text-cream">Total floor</span>
+          <span class="text-sm font-mono font-medium text-gold">$60,000–$180,000/yr</span>
+        </div>
+      </div>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        To cover $60,000 in compliance costs at $9.99/month with 70% gross margin, I need roughly 900 paying subscribers before turning a dollar of profit on compliance alone. That is before server costs, customer acquisition, or any product development.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        I did not stop here though. A $60,000 compliance cost is manageable at sufficient scale. The harder question is whether the scale is achievable given the competitive landscape.
+      </p>
+
+      <!-- Section 3: The competitive problem -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">The Competitive Problem</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        I mapped out who would actually be competing for the same users.
+      </p>
+
+      <div class="border border-parchment rounded-lg overflow-hidden mb-6">
+        {[
+          { segment: 'Betterment, Wealthfront', threat: 'Already trusted for portfolio management, adding AI features, have compliance infrastructure', level: 'High' },
+          { segment: 'Fidelity, Schwab', threat: 'Have 10M+ existing users with financial data already deposited. Zero switching friction for their users.', level: 'High' },
+          { segment: 'ChatGPT, Perplexity', threat: 'Free or $20/month, general finance capability, massive existing user base', level: 'Medium' },
+          { segment: 'New AI-native entrants', threat: 'Can replicate the Delphi architecture with an Anthropic API key in a few weeks', level: 'Medium' },
+        ].map(row => (
+          <div class="flex flex-col gap-2 px-4 py-4 border-b border-parchment last:border-0 bg-cream">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-ink">{row.segment}</span>
+              <span class={`text-xs font-mono px-2 py-0.5 rounded-sm ${row.level === 'High' ? 'bg-parchment text-ink' : 'bg-gold-pale text-[#7A5E12]'}`}>{row.level} threat</span>
+            </div>
+            <p class="text-xs text-ink-muted leading-relaxed">{row.threat}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The distribution problem is the real killer. Fidelity and Schwab have users who already trust them with their financial data. For a new product to win, it has to be meaningfully better in a way the user can articulate in under 30 seconds and worth the switching cost of uploading statements to a startup they have never heard of.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        Project Delphy's Delphi architecture is a real differentiator. But it is an architectural one: it can be replicated by any team with API access in a matter of weeks. There is no proprietary model, no exclusive data feed, no network effect that compounds with scale. Technical differentiation without a defensible moat is a head start, not a competitive advantage.
+      </p>
+
+      <!-- Section 4: Path 2 - B2B -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">Path 2: Selling to Financial Advisors</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        When consumer felt too hard, I pivoted the model. What if the customer was not the retail investor, but the financial advisor who serves them?
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The pitch here is stronger in several ways. Financial advisors already pay for research tools. They have higher willingness to pay ($99–299/month instead of $9.99). And critically, the advisor carries the fiduciary responsibility, which sidesteps much of the retail regulatory complexity.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-4 mb-8">
+        <div class="border border-forest/20 bg-forest-pale rounded-lg p-5">
+          <p class="text-xs font-mono text-forest mb-3 uppercase tracking-widest">What Works for B2B</p>
+          <ul class="space-y-2">
+            {[
+              'Higher willingness to pay ($99–299/month)',
+              'Advisor holds fiduciary responsibility, not us',
+              'Clear productivity narrative: 10 perspectives in 90 seconds',
+              'Existing workflow for buying research tools',
+            ].map(item => (
+              <li class="flex gap-2 text-sm text-ink-muted">
+                <span class="text-forest shrink-0 mt-0.5">+</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="border border-parchment bg-cream rounded-lg p-5">
+          <p class="text-xs font-mono text-ink-light mb-3 uppercase tracking-widest">What B2B Requires</p>
+          <ul class="space-y-2">
+            {[
+              'SOC 2 Type II certification (6–12 months)',
+              'Enterprise-grade security review per client',
+              'A sales function (advisors do not find tools via ProductHunt)',
+              'Customer success for onboarding and retention',
+              '12+ months before first dollar of revenue',
+            ].map(item => (
+              <li class="flex gap-2 text-sm text-ink-muted">
+                <span class="text-ink-light shrink-0 mt-0.5">·</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The B2B path is more viable on paper. But it requires building a company, not a product. A sales team. A customer success function. An enterprise security posture. None of that work is interesting AI systems work, and none of it can be done on the side.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        The honest answer: pursuing B2B would require raising money, hiring people, and committing 2+ years before seeing meaningful traction. That is a legitimate business decision for a venture-backed startup. It is not the right path for a solo MSBA student project with a full course load.
+      </p>
+
+      <!-- Section 5: Path 3 - Licensing -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">Path 3: Platform Licensing</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        My third angle: do not compete with Fidelity and Schwab. Sell to them.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The pitch is that Project Delphy's architecture is a genuinely novel approach to AI financial analysis. A large platform with existing users, compliance infrastructure, and a distribution moat could integrate this as a differentiated feature. They absorb the regulatory cost; the technology becomes their product.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-8">
+        I spent time thinking through how realistic this was. The blockers are not the technology. They are structural:
+      </p>
+      <div class="space-y-3 mb-8">
+        {[
+          { issue: 'Inbound vs. outbound', detail: 'Large platforms build or acquire technology, rarely license from unknown solo developers. Getting to the right person inside Fidelity is a full-time job.' },
+          { issue: 'Replicate vs. license', detail: 'Any platform with engineering resources can implement the Delphi approach themselves after reading the GitHub repo. The marginal value of licensing vs. building is low.' },
+          { issue: 'Leverage', detail: 'A solo developer with an open-source project has essentially no negotiating leverage in a platform licensing deal.' },
+        ].map(row => (
+          <div class="border border-parchment rounded-lg p-4 bg-cream">
+            <p class="text-sm font-medium text-ink mb-1">{row.issue}</p>
+            <p class="text-xs text-ink-muted leading-relaxed">{row.detail}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        Platform licensing is theoretically attractive and practically inaccessible. Not impossible, but it requires a network and a track record that does not yet exist.
+      </p>
+
+      <!-- Section 6: What the data says -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">What the Data Actually Says</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        After running all three paths, the picture is clearer than I expected.
+      </p>
+
+      <div class="border border-parchment rounded-lg overflow-hidden mb-8">
+        <div class="bg-cream-dark px-4 py-2.5 border-b border-parchment">
+          <p class="text-xs font-mono text-ink-light uppercase tracking-widest">Path Assessment</p>
+        </div>
+        {[
+          ['Consumer SaaS', 'Real gap, but $60K+ compliance floor before breakeven', 'Viable at scale, structurally expensive to start'],
+          ['B2B (Advisors)', 'Better unit economics, advisor absorbs fiduciary risk', 'Requires company-building: sales, CS, SOC 2, 12+ months'],
+          ['Platform Licensing', 'Best economics if a deal materialises', 'Practically inaccessible without network and track record'],
+        ].map(([path, upside, constraint]) => (
+          <div class="flex flex-col gap-1.5 px-4 py-4 border-b border-parchment last:border-0 bg-cream">
+            <span class="text-sm font-medium text-ink">{path}</span>
+            <span class="text-xs text-forest">{upside}</span>
+            <span class="text-xs text-ink-muted">{constraint}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-ink-muted leading-relaxed mb-6">
+        The conclusion is not that commercialization is impossible. It is that it requires more than I can commit to at this stage: either institutional funding for the compliance infrastructure, or a co-founder with a BD background and the time to build the B2B sales motion.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        Neither condition is met. So the question becomes: what is the right use of this work given that constraint?
+      </p>
+
+      <!-- Section 7: The actual decision -->
+      <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-4">The Actual Decision</h2>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        Project Delphy has real value as a demonstration of systems thinking, ML intuition applied to AI orchestration, and full-stack product development. These are things I want a recruiter or PM to see clearly when they look at my work.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-6">
+        Shipping this as an open-source project achieves that. It shows the technical work without requiring me to pretend I have a commercial path that does not yet exist. And if a platform or advisor tool ever does want to license the architecture, an established open-source repo with a documented analysis is actually a better starting position than a barely-launched consumer product.
+      </p>
+      <p class="text-ink-muted leading-relaxed mb-12">
+        The decision to open-source is not a consolation prize. It is the correct allocation of this asset given the current constraints.
+      </p>
+
+      <!-- Verdict -->
+      <div class="bg-gold-pale border border-gold/30 rounded-xl p-8 mb-12">
+        <p class="text-xs font-mono tracking-widest uppercase text-[#7A5E12] mb-4">Conclusion</p>
+        <p class="font-serif text-2xl font-medium text-ink leading-snug mb-4">
+          The market gap is real. The regulatory cost is prohibitive. The moat is thin. Open-source is the right call.
+        </p>
+        <p class="text-sm text-ink-muted leading-relaxed">
+          I tried hard to find a path. The consumer economics work at scale but cannot be reached without compliance infrastructure. The B2B path is viable but requires building a company. Platform licensing requires leverage I do not have. The MSBA teaches that good judgment includes knowing when the data has given you a clear answer and having the discipline to act on it, even when the answer is not the one you were hoping for.
+        </p>
+      </div>
+
+      <!-- Author bio -->
+      <div class="border-t border-parchment pt-10">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-cream-dark border border-parchment flex items-center justify-center shrink-0" role="img" aria-label="Hosung Kim author avatar">
+            <span class="text-xs font-mono text-ink-light" aria-hidden="true">HK</span>
+          </div>
+          <div>
+            <p class="font-medium text-ink mb-1">Hosung Kim</p>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              MSBA student at USC Marshall School of Business, focused on AI systems and Data Science. Building open-source tools at the intersection of machine learning and investment analysis.
+            </p>
+            <a
+              href="https://github.com/HosungKim48"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs text-forest mt-3 hover:text-forest-mid transition-colors"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              @HosungKim48
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .prose-article p + p {
+    margin-top: 1.25rem;
+  }
+</style>

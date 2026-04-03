@@ -1,0 +1,83 @@
+---
+const sections = [
+  'Market Overview: S&P 500, Nasdaq, Dow, Russell 2000, VIX, treasuries, DXY',
+  'Sector Performance: All 11 S&P 500 sector ETFs with daily change',
+  'Top Movers & Headlines: 5 gainers, 5 losers, 5 market-moving stories',
+  'Portfolio Recommendations: 3 actionable picks with thesis, target, risks',
+  'Watchlist: 5 stocks to monitor with entry criteria',
+  'Macro & Economic Indicators: Fed rate, yield spread, CPI, PCE, unemployment',
+  'Economic Calendar: Upcoming Fed speeches, earnings, data releases',
+  'Analyst Consensus Digest: Upgrades, downgrades, and price target changes',
+];
+---
+
+<section id="daily-report" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: description -->
+      <div>
+        <p class="text-xs font-mono tracking-widest uppercase text-ink-light mb-4">Daily Report</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-tight text-ink mb-6">
+          A complete market briefing, every morning.
+        </h2>
+        <p class="text-ink-muted leading-relaxed mb-8">
+          The standalone <code class="font-mono text-sm bg-parchment px-1.5 py-0.5 rounded text-ink">daily_report.py</code> script uses Claude and live web search to generate an eight-section briefing covering the full market picture (macro, sectors, movers, calendar, and analyst consensus), saved as a dated Markdown file.
+        </p>
+        <p class="text-sm text-ink-muted mb-8">
+          Schedule it with cron or run it manually. The full report takes roughly 60–90 seconds and costs approximately $0.05–0.10 per run.
+        </p>
+
+        <a
+          href="https://github.com/HosungKim48/ensemble-finance-agent"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-sm font-medium text-forest border border-forest/30 px-5 py-2.5 rounded hover:bg-forest-pale transition-colors"
+        >
+          See the script on GitHub
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+            <path d="M1 11L11 1M11 1H4M11 1v7"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Right: section list + mock report preview -->
+      <div class="space-y-4">
+        <!-- Section list -->
+        <div class="bg-forest rounded-lg p-6">
+          <p class="text-xs font-mono tracking-widest uppercase text-gold-light mb-5">Report Sections</p>
+          <ul class="space-y-2.5">
+            {sections.map((section, i) => (
+              <li class="flex items-start gap-3 text-sm text-cream/80">
+                <span class="text-gold-light font-mono text-xs w-4 shrink-0 mt-0.5">{String(i + 1).padStart(2, '0')}</span>
+                <span>{section}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Mock terminal output -->
+        <div class="bg-ink rounded-lg p-5 font-mono text-xs">
+          <div class="flex items-center gap-1.5 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-400/60"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/60"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-green-400/60"></span>
+            <span class="text-stone-400 ml-2">daily_report.py</span>
+          </div>
+          <p class="text-green-400/80">$ python daily_report.py</p>
+          <p class="text-stone-400 mt-1">Fetching live market data...</p>
+          <p class="text-stone-400">Generating Section 1: Market Overview</p>
+          <p class="text-stone-400">Generating Section 2: Sector Performance</p>
+          <p class="text-stone-400">...</p>
+          <p class="text-gold mt-2">Report saved → reports/2026-04-02.md</p>
+          <p class="text-cream/60 mt-1 text-xs">✓ Complete · 8 sections · ~$0.08</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="max-w-6xl mx-auto px-6">
+  <div class="border-t border-parchment"></div>
+</div>
