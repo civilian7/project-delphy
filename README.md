@@ -29,10 +29,10 @@ The ML framing: this is Stacked Generalization with Mixture of Experts. The busi
 
 This project has a technical half and a business half. Both are documented.
 
-**Part I — Data Science** ([Project Notes](https://ensemble-finance-agent.pages.dev/notes))
+**Part I — Data Science** ([Project Notes](https://project-delphy.pages.dev/notes))
 The architecture, the Delphi Method analogy, the implementation, and what I learned. Written for a technical audience.
 
-**Part II — Business Analysis** ([Case Study](https://ensemble-finance-agent.pages.dev/business))
+**Part II — Business Analysis** ([Case Study](https://project-delphy.pages.dev/business))
 After building it, I put on a different hat and spent two weeks trying to find a real path to market. Consumer SaaS, B2B, platform licensing — I explored everything seriously. This is what the analysis revealed.
 
 ---
@@ -60,8 +60,8 @@ After building it, I put on a different hat and spent two weeks trying to find a
 
 ```bash
 # Clone the repo
-git clone https://github.com/HosungKim48/ensemble-finance-agent.git
-cd ensemble-finance-agent
+git clone https://github.com/HosungKim48/project-delphy.git
+cd project-delphy
 
 # Install dependencies
 npm install
@@ -130,7 +130,7 @@ Both lessons feel worth sharing.
 Hosung Kim — MSBA student at USC Marshall School of Business, focused on AI systems and Data Science.
 
 - GitHub: [@HosungKim48](https://github.com/HosungKim48)
-- Site: [ensemble-finance-agent.pages.dev](https://ensemble-finance-agent.pages.dev)
+- Site: [project-delphy.pages.dev](https://project-delphy.pages.dev)
 
 ---
 
