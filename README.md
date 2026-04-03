@@ -2,7 +2,7 @@
 
 **A 10-analyst AI ensemble for portfolio analysis, built on the Delphi Method.**
 
-I'm a 24-year-old MSBA student at USC Marshall. This is what happened when I got curious about whether a 1950s RAND Corporation forecasting technique could be applied to modern LLM orchestration.
+This is what happened when I got curious about whether a 1950s RAND Corporation forecasting technique could be applied to modern LLM orchestration.
 
 The short version: it works. The longer version is below.
 
